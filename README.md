@@ -1,79 +1,171 @@
-# SHAWQ Inventory — إدارة المخزون والمبيعات
 
-نظام Full-Stack بواجهة عربية RTL لإدارة المنتجات والمستودعات والموردين والمشتريات والفواتير والتقارير.
+# 📦 SHAWQ Inventory
 
-## المميزات المنفذة
+### Inventory & Sales Management System
 
-- تسجيل دخول المدير بكلمة مرور مشفرة (bcrypt) وجلسة JWT مدتها 8 ساعات.
-- إدارة المنتجات (إضافة/تعديل/أرشفة) مع SKU فريد وسعر البيع والتكلفة وحد التنبيه.
-- إدارة المستودعات والموردين (إضافة/تعديل/حذف مع حماية العلاقات).
-- تسجيل المشتريات وإضافة الكمية للمخزون في معاملة PostgreSQL ذرية.
-- إنشاء فواتير بيع وخصم الكمية مع قفل صف المنتج لمنع البيع فوق المتاح.
-- سجل لحركات المخزون، وبنود محفوظة للفواتير والمشتريات (واجهة API).
-- تقارير مبيعات، ومجمل ربح (قبل المصاريف والضرائب)، ومؤشرات المخزون، وتنبيهات الحد الأدنى.
-- تصدير قائمة المنتجات CSV، والبحث في الجداول، وتصميم متجاوب.
-- دعم عدة بنود في فاتورة واحدة عبر API؛ واجهة إنشاء الفاتورة الحالية تضيف بندًا واحدًا لكل عملية.
+**Full-Stack Web Application | React · Node.js · Express.js · PostgreSQL**
 
-## المتطلبات
+SHAWQ Inventory is a full-stack inventory and sales management system designed to help businesses manage products, warehouses, suppliers, purchasing, invoices, and sales operations through a centralized web application.
 
-Node.js 20+، PostgreSQL 15+، أو Docker Desktop لتشغيل قاعدة البيانات.
+Developed by **Omar Allozi**.
 
-## التشغيل على Windows PowerShell
+---
 
-1. فك الضغط وافتح مجلد `shawq-inventory` في VS Code.
-2. شغّل PostgreSQL وأنشئ قاعدة `shawq_inventory`، أو استخدم Docker:
+## 🚀 Key Features
 
-```powershell
-Copy-Item .env.example .env
-# غيّر POSTGRES_PASSWORD في .env
-# Docker فقط:
-docker compose up -d
+### 📊 Dashboard
+- Overview of inventory and sales operations
+- Business statistics and reports
+- Organized administrative interface
+
+### 📦 Product Management
+- Manage product records
+- Organize product information
+- Track inventory quantities
+
+### 🏬 Warehouse Management
+- Manage warehouses
+- Organize inventory records
+- Track stock-related operations
+
+### 🤝 Supplier Management
+- Manage supplier information
+- Organize purchasing records
+- Support supplier-related workflows
+
+### 🛒 Purchasing Management
+- Manage purchases
+- Track purchasing activities
+- Organize purchase records
+
+### 🧾 Sales & Invoicing
+- Manage sales transactions
+- Handle invoice records
+- Organize sales operations
+
+### 🔐 Authentication
+- JWT-based authentication
+- Protected application workflows
+
+### 📈 Reporting
+- Inventory reporting
+- Sales reporting
+- Business activity summaries
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|------|--------------|
+| Frontend | React, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | PostgreSQL |
+| API | REST APIs |
+| Authentication | JWT |
+| Version Control | Git, GitHub |
+
+---
+
+## 🏗️ System Architecture
+
+The application follows a full-stack architecture:
+
+```text
+          React Frontend
+                 |
+                 v
+             REST APIs
+                 |
+                 v
+        Node.js + Express
+                 |
+                 v
+          PostgreSQL
 ```
 
-3. إعداد الخادم:
+The frontend provides interactive interfaces for business operations, while the backend handles API requests and database interactions.
 
-```powershell
-cd server
-Copy-Item .env.example .env
-notepad .env
-npm.cmd install
-npm.cmd run dev
+---
+
+## 💻 Installation
+
+### Requirements
+
+- Node.js
+- npm
+- PostgreSQL
+- Git
+
+### Clone the repository
+
+```bash
+git clone https://github.com/alshawq/shawq-inventory.git
+cd shawq-inventory
 ```
 
-عدّل `server/.env` قبل التشغيل:
-- `DATABASE_URL`: إذا استخدمت Docker: `postgresql://shawq:YOUR_PASSWORD@localhost:5433/shawq_inventory`.
-- `JWT_SECRET`: نص عشوائي طويل لا يقل عن 32 حرفًا.
-- `ADMIN_EMAIL`: بريد مدير النظام.
-- `ADMIN_PASSWORD`: كلمة مرور قوية لا تقل عن 12 حرفًا.
-- `CORS_ORIGIN`: رابط الواجهة، افتراضيًا `http://localhost:5173`.
+### Configure the application
 
-ينشئ الخادم الجداول تلقائيًا ويضيف حساب المدير عند التشغيل الأول. **لا توجد بيانات تجريبية أو كلمة مرور ثابتة في الكود.**
+1. Review the frontend and backend package files.
+2. Install the dependencies defined in the project.
+3. Configure the PostgreSQL database.
+4. Set the required backend environment variables.
+5. Start the backend and frontend using their configured npm scripts.
 
-4. افتح نافذة PowerShell ثانية لتشغيل الواجهة:
+> Exact installation and startup commands should be taken from the project's package.json files.
 
-```powershell
-cd client
-npm.cmd install
-npm.cmd run dev
-```
+> Do not commit database passwords, JWT secrets, or private environment files.
 
-افتح `http://localhost:5173` وسجل الدخول ببريد المدير وكلمة المرور التي وضعتها.
+---
 
-## نقاط API
+## 📷 Application Screenshots
 
-`POST /api/auth/login` — دخول.
-`GET /api/health` — فحص قاعدة البيانات.
-`GET /api/state` — بيانات لوحة التحكم (يتطلب Bearer token).
-`POST/PUT/DELETE /api/products` — منتجات (التعديل والحذف يستخدمان `/api/products/:id`).
-`POST/PUT/DELETE /api/suppliers` — موردون.
-`POST/PUT/DELETE /api/warehouses` — مستودعات.
-`POST /api/invoices` — فاتورة بيع، مثال: `{"customer":"عميل","items":[{"productId":1,"quantity":2}]}`.
-`GET /api/invoices/:id` — تفاصيل فاتورة ببنودها.
-`POST /api/purchases` — شراء، مثال: `{"supplierId":1,"items":[{"productId":1,"quantity":5}]}`.
-`GET /api/movements` — سجل حركات المخزون.
+Screenshots of the completed application can be added here:
 
-## ملاحظات مهمة قبل الاستخدام التجاري
+- Dashboard
+- Product Management
+- Warehouse Management
+- Supplier Management
+- Sales and Invoicing
+- Reports
 
-هذا إصدار متكامل الوظائف الأساسية للمشروع، لكنه **ليس نظام ERP إنتاجيًا معتمدًا**. لم يتم التحقق من تشغيله في هذه البيئة لعدم توفر تثبيت الحزم وقاعدة PostgreSQL؛ اختبره محليًا قبل الاستخدام. يتطلب الإنتاج إعداد HTTPS، نسخ احتياطي آلي، صلاحيات متعددة المستخدمين إن لزم، اختبارات تكامل، مراقبة وتشغيل احترافي. لا يدعم حتى الآن المرتجعات والضرائب التفصيلية والمدفوعات والفواتير الإلكترونية الرسمية أو نقل المخزون بين المستودعات. لا تستخدم الفواتير الصادرة منه كفواتير ضريبية رسمية دون مراجعة المتطلبات المحلية.
+---
 
-الأسعار بالدينار الأردني، والأرباح المعروضة هي مجمل الربح وليس صافي الربح.
+## 🎯 Project Objectives
+
+- Simplify inventory management
+- Improve organization of business records
+- Support purchasing and sales operations
+- Provide structured data management
+- Deliver a responsive business application
+
+---
+
+## ✅ Project Status
+
+**Completed**
+
+SHAWQ Inventory was developed as a full-stack inventory and sales management project.
+
+---
+
+## 👨‍💻 Developer
+
+**Omar Allozi**
+
+Full-Stack Developer  
+Amman, Jordan
+
+### Connect With Me
+
+**GitHub:**  
+https://github.com/alshawq
+
+**LinkedIn:**  
+https://www.linkedin.com/in/omar-allozi-612b69451
+
+---
+
+⭐ If you find this project interesting, feel free to explore the source code.
+
+**Developed by Omar Allozi**
