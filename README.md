@@ -1,171 +1,119 @@
+# SHAWQ Inventory
 
-# 📦 SHAWQ Inventory
+A full-stack inventory management system designed to help businesses manage products, warehouses, suppliers, purchases, sales, invoices, and performance reports through a clean Arabic RTL interface.
 
-### Inventory & Sales Management System
+## Overview
 
-**Full-Stack Web Application | React · Node.js · Express.js · PostgreSQL**
+SHAWQ Inventory is a practical business system built to simplify stock management and daily operations in one place.  
+The system provides a modern dashboard and organized modules for inventory tracking, supplier management, purchase records, sales invoices, and profit reporting.
 
-SHAWQ Inventory is a full-stack inventory and sales management system designed to help businesses manage products, warehouses, suppliers, purchasing, invoices, and sales operations through a centralized web application.
+This project focuses on usability, clean UI structure, and practical business workflows.
 
-Developed by **Omar Allozi**.
+## Key Features
 
----
+- Arabic RTL user interface
+- Dashboard overview for inventory and sales performance
+- Product management
+- Warehouse management
+- Supplier management
+- Purchase registration and tracking
+- Sales and invoice management
+- Reports and profit analysis
+- Inventory alerts and monitoring
+- PostgreSQL-based data storage
+- Clean and organized admin-style layout
 
-## 🚀 Key Features
+## Modules
 
-### 📊 Dashboard
-- Overview of inventory and sales operations
-- Business statistics and reports
-- Organized administrative interface
+### Dashboard
+- Overview of inventory movement and sales performance
+- Summary cards for sales, profits, and stock value
+- Inventory alerts
+- Sales activity section
 
-### 📦 Product Management
-- Manage product records
-- Organize product information
-- Track inventory quantities
+### Products
+- Add and manage products
+- Track product codes, categories, selling prices, and quantities
+- Assign products to warehouses
+- Search products easily
+- Export product data as CSV
 
-### 🏬 Warehouse Management
-- Manage warehouses
-- Organize inventory records
-- Track stock-related operations
+### Warehouses
+- Add and manage warehouses
+- Track warehouse names and locations
+- Organize stock across storage locations
 
-### 🤝 Supplier Management
-- Manage supplier information
-- Organize purchasing records
-- Support supplier-related workflows
+### Suppliers
+- Add and manage suppliers
+- Store supplier names, phone numbers, and email addresses
+- Search supplier records
 
-### 🛒 Purchasing Management
-- Manage purchases
-- Track purchasing activities
-- Organize purchase records
+### Purchases
+- Register purchase operations
+- Record supplier, product, quantity, cost, and date
+- Keep purchasing activity organized
 
-### 🧾 Sales & Invoicing
-- Manage sales transactions
-- Handle invoice records
-- Organize sales operations
+### Sales & Invoices
+- Create and manage invoices
+- Track customers, products, quantities, totals, and dates
+- Organize sales records in one place
 
-### 🔐 Authentication
-- JWT-based authentication
-- Protected application workflows
+### Reports & Profits
+- View revenue and profit insights
+- Monitor invoice counts and purchasing totals
+- Analyze business performance through simple visual reporting
 
-### 📈 Reporting
-- Inventory reporting
-- Sales reporting
-- Business activity summaries
+## Tech Stack
 
----
+- Frontend: React.js / TypeScript
+- Backend: Node.js / Express.js
+- Database: PostgreSQL
+- Styling/UI: Custom modern RTL interface
+- Architecture: Full-Stack Web Application
 
-## 🛠️ Technology Stack
+## Project Goal
 
-| Layer | Technologies |
-|------|--------------|
-| Frontend | React, JavaScript |
-| Backend | Node.js, Express.js |
-| Database | PostgreSQL |
-| API | REST APIs |
-| Authentication | JWT |
-| Version Control | Git, GitHub |
+The goal of SHAWQ Inventory is to provide a practical and user-friendly system that helps businesses manage inventory operations efficiently, reduce manual effort, and improve operational visibility.
 
----
+## Screenshots
 
-## 🏗️ System Architecture
+### Dashboard
+![Dashboard](./screenshots/dashboard.png)
 
-The application follows a full-stack architecture:
+### Products
+![Products](./screenshots/products.png)
 
-```text
-          React Frontend
-                 |
-                 v
-             REST APIs
-                 |
-                 v
-        Node.js + Express
-                 |
-                 v
-          PostgreSQL
-```
+### Warehouses
+![Warehouses](./screenshots/warehouses.png)
 
-The frontend provides interactive interfaces for business operations, while the backend handles API requests and database interactions.
+### Suppliers
+![Suppliers](./screenshots/suppliers.png)
 
----
+### Purchases
+![Purchases](./screenshots/purchases.png)
 
-## 💻 Installation
+### Sales and Invoices
+![Sales and Invoices](./screenshots/sales-invoices.png)
 
-### Requirements
+### Reports and Profits
+![Reports and Profits](./screenshots/reports-profits.png)
 
-- Node.js
-- npm
-- PostgreSQL
-- Git
+## Highlights
 
-### Clone the repository
+- Built with a real business-oriented structure
+- Clean interface with clear navigation
+- Supports essential inventory workflows
+- Designed for scalability and practical day-to-day use
+- Strong focus on simplicity and usability
 
-```bash
-git clone https://github.com/alshawq/shawq-inventory.git
-cd shawq-inventory
-```
+## Author
 
-### Configure the application
+**Omar Allozi**  
+Full-Stack Developer
 
-1. Review the frontend and backend package files.
-2. Install the dependencies defined in the project.
-3. Configure the PostgreSQL database.
-4. Set the required backend environment variables.
-5. Start the backend and frontend using their configured npm scripts.
-
-> Exact installation and startup commands should be taken from the project's package.json files.
-
-> Do not commit database passwords, JWT secrets, or private environment files.
+- GitHub: [alshawq](https://github.com/alshawq)
+- LinkedIn: [Omar Allozi](https://www.linkedin.com/in/omar-allozi-612b69451)
 
 ---
 
-## 📷 Application Screenshots
-
-Screenshots of the completed application can be added here:
-
-- Dashboard
-- Product Management
-- Warehouse Management
-- Supplier Management
-- Sales and Invoicing
-- Reports
-
----
-
-## 🎯 Project Objectives
-
-- Simplify inventory management
-- Improve organization of business records
-- Support purchasing and sales operations
-- Provide structured data management
-- Deliver a responsive business application
-
----
-
-## ✅ Project Status
-
-**Completed**
-
-SHAWQ Inventory was developed as a full-stack inventory and sales management project.
-
----
-
-## 👨‍💻 Developer
-
-**Omar Allozi**
-
-Full-Stack Developer  
-Amman, Jordan
-
-### Connect With Me
-
-**GitHub:**  
-https://github.com/alshawq
-
-**LinkedIn:**  
-https://www.linkedin.com/in/omar-allozi-612b69451
-
----
-
-⭐ If you find this project interesting, feel free to explore the source code.
-
-**Developed by Omar Allozi**
+If you like this project, feel free to explore the repository and connect with me.
